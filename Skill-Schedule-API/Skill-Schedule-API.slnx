@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="docker-compose.dcproj">
+    <Build />
+  </Project>
+  <Project Path="Skill-Schedule-API.AppHost/Skill-Schedule-API.AppHost.csproj" />
+  <Project Path="Skill-Schedule-API.ServiceDefaults/Skill-Schedule-API.ServiceDefaults.csproj" />
+  <Project Path="Skill-Schedule-API/Skill-Schedule-API.csproj" />
+</Solution>

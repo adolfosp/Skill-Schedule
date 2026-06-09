@@ -1,0 +1,6 @@
+services:
+  skill-schedule-api:
+    image: ${DOCKER_REGISTRY-}skillscheduleapi
+    build:
+      context: .
+      dockerfile: Skill-Schedule-API/Dockerfile
