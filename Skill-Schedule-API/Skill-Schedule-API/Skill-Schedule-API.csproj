@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -16,6 +16,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\Skill-Schedule-API.Application\Skill-Schedule-API.Application.csproj" />
+    <ProjectReference Include="..\..\Skill-Schedule-API.Infra\Skill-Schedule-API.Infra.csproj" />
     <ProjectReference Include="..\Skill-Schedule-API.ServiceDefaults\Skill-Schedule-API.ServiceDefaults.csproj" />
   </ItemGroup>
 

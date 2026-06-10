@@ -7,4 +7,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.2" />
+    <InternalsVisibleTo Include="Skill-Schedule-API.Infra.Tests" />
+  </ItemGroup>
+
 </Project>

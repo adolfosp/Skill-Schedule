@@ -1,21 +1,29 @@
-var builder = WebApplication.CreateBuilder(args);
+using Skill_Schedule_API.Application.DI;
+using Skill_Schedule_API.Infra.DI;
+
+WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults();
 
-// Add services to the container.
 
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-var app = builder.Build();
+#region Dependency Injection
+
+builder.Services.AddApplicationDependencyInjection();
+builder.Services.AddInfraDependencyInjection(builder.Configuration);
+
+#endregion
+
+
+WebApplication app = builder.Build();
 
 app.MapDefaultEndpoints();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    _ = app.MapOpenApi();
 }
 
 app.UseHttpsRedirection();
