@@ -1,3 +1,4 @@
+using Scalar.AspNetCore;
 using Skill_Schedule_API.Application.DI;
 using Skill_Schedule_API.Infra.DI;
 
@@ -12,7 +13,7 @@ builder.Services.AddOpenApi();
 #region Dependency Injection
 
 builder.Services.AddApplicationDependencyInjection();
-builder.Services.AddInfraDependencyInjection(builder.Configuration);
+builder.Services.AddInfraDependencyInjection();
 
 #endregion
 
@@ -24,6 +25,8 @@ app.MapDefaultEndpoints();
 if (app.Environment.IsDevelopment())
 {
     _ = app.MapOpenApi();
+    _ = app.MapScalarApiReference("/docs");
+
 }
 
 app.UseHttpsRedirection();

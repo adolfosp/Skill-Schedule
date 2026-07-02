@@ -1,5 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Skill_Schedule_API.Infra.Contexts;
 
@@ -8,10 +7,9 @@ namespace Skill_Schedule_API.Infra.DI;
 public static class InfraDependencyInjection
 {
     public static void AddInfraDependencyInjection(
-        this IServiceCollection services,
-        IConfiguration configuration)
+        this IServiceCollection services)
     {
-        string? connectionString = configuration.GetConnectionString("DefaultConnection");
+        string? connectionString = Environment.GetEnvironmentVariable("POSTGRES_URI");
 
         ArgumentNullException.ThrowIfNullOrEmpty(connectionString);
 

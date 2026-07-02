@@ -1,6 +1,7 @@
 using NetArchTest.Rules;
 using Skill_Schedule_API.Infra.Contexts;
 using System.Xml.Linq;
+using Xunit.Sdk;
 
 namespace Skill_Schedule_API.Infra.Tests;
 
