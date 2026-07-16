@@ -1,6 +1,8 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Skill_Schedule_API.Application.Projects.Interfaces.Infra;
 using Skill_Schedule_API.Infra.Contexts;
+using Skill_Schedule_API.Infra.Projects;
 
 namespace Skill_Schedule_API.Infra.DI;
 
@@ -25,6 +27,8 @@ public static class InfraDependencyInjection
                 _ = npgsqlOptions.CommandTimeout(60);
             });
         });
+
+        _ = services.AddScoped<IProjectInfra, ProjectInfra>();
     }
 
 }

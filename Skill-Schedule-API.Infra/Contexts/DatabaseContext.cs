@@ -21,7 +21,8 @@ internal class DatabaseContext : DbContext
             _ = entity.HasKey(p => p.IdProject);
 
             _ = entity.Property(p => p.IdProject)
-                .HasColumnName("id_project");
+                .HasColumnName("id_project")
+                .ValueGeneratedOnAdd();
 
             _ = entity.Property(p => p.Technologies)
                 .HasColumnName("technologies")
@@ -34,7 +35,7 @@ internal class DatabaseContext : DbContext
 
             _ = entity.Property(p => p.Status)
                 .HasColumnName("status")
-                .HasColumnType("text")
+                .HasColumnType("text[]")
                 .IsRequired();
 
             _ = entity.Property(p => p.Description)

@@ -12,4 +12,9 @@
     <InternalsVisibleTo Include="Skill-Schedule-API.Infra.Tests" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Skill-Schedule-API.Application\Skill-Schedule-API.Application.csproj" />
+    <ProjectReference Include="..\Skill-Schedule-API.Domain\Skill-Schedule-API.Domain.csproj" />
+  </ItemGroup>
+
 </Project>
