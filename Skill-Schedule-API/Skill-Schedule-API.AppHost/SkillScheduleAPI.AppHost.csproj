@@ -13,7 +13,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Skill-Schedule-API\Skill-Schedule-API.csproj" />
+    <ProjectReference Include="..\Skill-Schedule-API\SkillScheduleAPI.csproj" />
   </ItemGroup>
 
 </Project>

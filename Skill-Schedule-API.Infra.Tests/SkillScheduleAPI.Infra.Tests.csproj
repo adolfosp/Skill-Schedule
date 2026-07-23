@@ -15,10 +15,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Skill-Schedule-API.Application\Skill-Schedule-API.Application.csproj" />
-    <ProjectReference Include="..\Skill-Schedule-API.Contracts\Skill-Schedule-API.Contract.csproj" />
-    <ProjectReference Include="..\Skill-Schedule-API.Domain\Skill-Schedule-API.Domain.csproj" />
-    <ProjectReference Include="..\Skill-Schedule-API.Infra\Skill-Schedule-API.Infra.csproj" />
+    <ProjectReference Include="..\Skill-Schedule-API.Application\SkillScheduleAPI.Application.csproj" />
+    <ProjectReference Include="..\Skill-Schedule-API.Contracts\SkillScheduleAPI.Contract.csproj" />
+    <ProjectReference Include="..\Skill-Schedule-API.Domain\SkillScheduleAPI.Domain.csproj" />
+    <ProjectReference Include="..\Skill-Schedule-API.Infra\SkillScheduleAPI.Infra.csproj" />
   </ItemGroup>
 
 </Project>
