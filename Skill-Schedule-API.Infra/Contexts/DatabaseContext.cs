@@ -1,14 +1,10 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Skill_Schedule_API.Infra.Models;
+using Microsoft.EntityFrameworkCore;
+using SkillScheduleAPI.Application.Projects.Models;
 
-namespace Skill_Schedule_API.Infra.Contexts;
+namespace SkillScheduleAPI.Infra.Contexts;
 
-internal class DatabaseContext : DbContext
+internal class DatabaseContext(DbContextOptions<DatabaseContext> options) : DbContext(options)
 {
-    public DatabaseContext(DbContextOptions<DatabaseContext> options) : base(options)
-    {
-    }
-
     public DbSet<ProjectModel> Projects { get; set; }
 
 

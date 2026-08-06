@@ -1,4 +1,4 @@
-namespace Skill_Schedule_API.Domain;
+namespace SkillScheduleAPI.Domain;
 
 public class Project(
     int idProject,

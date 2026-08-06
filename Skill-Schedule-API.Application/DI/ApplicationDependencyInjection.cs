@@ -1,8 +1,8 @@
 using Microsoft.Extensions.DependencyInjection;
-using Skill_Schedule_API.Application.Projects.Interfaces.Services;
-using Skill_Schedule_API.Application.Projects.Services;
+using SkillScheduleAPI.Application.Projects.Interfaces.Services;
+using SkillScheduleAPI.Application.Projects.Services;
 
-namespace Skill_Schedule_API.Application.DI;
+namespace SkillScheduleAPI.Application.DI;
 
 public static class ApplicationDependencyInjection
 {

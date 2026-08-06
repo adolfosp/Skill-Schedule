@@ -1,10 +1,10 @@
 using Microsoft.AspNetCore.Mvc;
 using Skill_Schedule_API.Application.Common;
-using Skill_Schedule_API.Application.Projects.Interfaces.Services;
-using Skill_Schedule_API.Contracts;
-using Skill_Schedule_API.Domain;
+using SkillScheduleAPI.Application.Projects.Interfaces.Services;
+using SkillScheduleAPI.Contracts;
+using SkillScheduleAPI.Domain;
 
-namespace Skill_Schedule_API.Controllers;
+namespace SkillScheduleAPI.Controllers;
 
 [ApiController]
 [Route("[controller]")]

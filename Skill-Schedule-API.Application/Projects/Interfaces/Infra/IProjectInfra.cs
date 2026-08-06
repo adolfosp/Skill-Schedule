@@ -1,8 +1,10 @@
-using Skill_Schedule_API.Domain;
+using SkillScheduleAPI.Application.Projects.Models;
+using SkillScheduleAPI.Domain;
 
-namespace Skill_Schedule_API.Application.Projects.Interfaces.Infra;
+namespace SkillScheduleAPI.Application.Projects.Interfaces.Infra;
 
 public interface IProjectInfra
 {
     Task CreateProjectAsync(Project project, CancellationToken cancellationToken = default);
+    Task<ProjectModel?> GetProjectByNameAsync(string name, CancellationToken cancellationToken = default);
 }

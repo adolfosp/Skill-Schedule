@@ -1,11 +1,12 @@
 using System.Xml.Linq;
 using NetArchTest.Rules;
-using Skill_Schedule_API.Application.Projects.Services;
-using Skill_Schedule_API.Contracts;
-using Skill_Schedule_API.Domain;
-using Skill_Schedule_API.Infra.Contexts;
+using SkillScheduleAPI.Application.Projects.Services;
+using SkillScheduleAPI.Contracts;
+using SkillScheduleAPI.Domain;
+using SkillScheduleAPI.Infra.Contexts;
 
-namespace Skill_Schedule_API.Infra.Tests;
+
+namespace SkillScheduleAPI.Infra.Tests;
 
 [TestClass]
 public sealed class ArchitectureTest
@@ -30,9 +31,9 @@ public sealed class ArchitectureTest
             .InAssembly(typeof(Project).Assembly)
             .ShouldNot()
             .HaveDependencyOnAny(
-                "Skill_Schedule_API.Application",
-                "Skill_Schedule_API.Infra",
-                "Skill_Schedule_API.Contracts")
+                "SkillScheduleAPI.Application",
+                "SkillScheduleAPI.Infra",
+                "SkillScheduleAPI.Contracts")
             .GetResult()
             .IsSuccessful;
 
@@ -46,9 +47,9 @@ public sealed class ArchitectureTest
             .InAssembly(typeof(ProjectDto).Assembly)
             .ShouldNot()
             .HaveDependencyOnAny(
-                "Skill_Schedule_API.Application",
-                "Skill_Schedule_API.Domain",
-                "Skill_Schedule_API.Infra")
+                "SkillScheduleAPI.Application",
+                "SkillScheduleAPI.Domain",
+                "SkillScheduleAPI.Infra")
             .GetResult()
             .IsSuccessful;
 
@@ -61,7 +62,7 @@ public sealed class ArchitectureTest
         bool result = Types
             .InAssembly(typeof(DatabaseContext).Assembly)
             .ShouldNot()
-            .HaveDependencyOn("Skill_Schedule_API.Contracts")
+            .HaveDependencyOn("SkillScheduleAPI.Contracts")
             .GetResult()
             .IsSuccessful;
 

@@ -1,11 +1,12 @@
 using Microsoft.Extensions.Logging;
 using Skill_Schedule_API.Application.Common;
-using Skill_Schedule_API.Application.Common.Extensions.Lists;
-using Skill_Schedule_API.Application.Projects.Interfaces.Infra;
-using Skill_Schedule_API.Application.Projects.Interfaces.Services;
-using Skill_Schedule_API.Domain;
+using SkillScheduleAPI.Application.Common.Extensions.Lists;
+using SkillScheduleAPI.Application.Projects.Interfaces.Infra;
+using SkillScheduleAPI.Application.Projects.Interfaces.Services;
+using SkillScheduleAPI.Application.Projects.Models;
+using SkillScheduleAPI.Domain;
 
-namespace Skill_Schedule_API.Application.Projects.Services;
+namespace SkillScheduleAPI.Application.Projects.Services;
 
 public sealed class ProjectService(IProjectInfra projectInfra, ILogger<ProjectService> logger) : IProjectService
 {
@@ -20,6 +21,11 @@ public sealed class ProjectService(IProjectInfra projectInfra, ILogger<ProjectSe
 
         try
         {
+            ProjectModel? existingProject = await projectInfra.GetProjectByNameAsync(project.Name, cancellationToken);
+
+            if (existingProject != null)
+                return Result.Failure("Já existe um projeto com esse nome.");
+
             await projectInfra.CreateProjectAsync(project, cancellationToken);
 
         }

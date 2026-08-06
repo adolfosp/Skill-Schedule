@@ -2,14 +2,14 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <RootNamespace>Skill_Schedule_API.Infra</RootNamespace>
+    <RootNamespace>SkillScheduleAPI.Infra</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.2" />
-    <InternalsVisibleTo Include="Skill-Schedule-API.Infra.Tests" />
+    <InternalsVisibleTo Include="SkillScheduleAPI.Infra.Tests" />
   </ItemGroup>
 
   <ItemGroup>

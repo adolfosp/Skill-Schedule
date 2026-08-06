@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Skill_Schedule_API.Contracts;
+namespace SkillScheduleAPI.Contracts;
 
 public record struct ProjectDto(
     [property: Required]

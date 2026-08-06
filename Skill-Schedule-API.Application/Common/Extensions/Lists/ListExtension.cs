@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Skill_Schedule_API.Application.Common.Extensions.Lists;
+namespace SkillScheduleAPI.Application.Common.Extensions.Lists;
 
 internal static class ListExtension
 {

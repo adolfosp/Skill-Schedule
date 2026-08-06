@@ -1,10 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using Skill_Schedule_API.Application.Projects.Interfaces.Infra;
-using Skill_Schedule_API.Infra.Contexts;
-using Skill_Schedule_API.Infra.Projects;
+using SkillScheduleAPI.Application.Projects.Interfaces.Infra;
+using SkillScheduleAPI.Infra.Contexts;
+using SkillScheduleAPI.Infra.Projects;
 
-namespace Skill_Schedule_API.Infra.DI;
+namespace SkillScheduleAPI.Infra.DI;
 
 public static class InfraDependencyInjection
 {

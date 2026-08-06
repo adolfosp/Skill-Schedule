@@ -1,7 +1,7 @@
 using Skill_Schedule_API.Application.Common;
-using Skill_Schedule_API.Domain;
+using SkillScheduleAPI.Domain;
 
-namespace Skill_Schedule_API.Application.Projects.Interfaces.Services;
+namespace SkillScheduleAPI.Application.Projects.Interfaces.Services;
 
 public interface IProjectService
 {

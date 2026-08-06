@@ -1,6 +1,6 @@
 using Scalar.AspNetCore;
-using Skill_Schedule_API.Application.DI;
-using Skill_Schedule_API.Infra.DI;
+using SkillScheduleAPI.Application.DI;
+using SkillScheduleAPI.Infra.DI;
 using SkillScheduleAPI.ServiceDefaults;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);

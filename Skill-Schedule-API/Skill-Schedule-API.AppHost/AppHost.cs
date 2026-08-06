@@ -7,7 +7,7 @@ IResourceBuilder<PostgresServerResource> postgres = builder.AddPostgres("postgre
                                                             .WithPgWeb(pgadmin => pgadmin.WithHostPort(5050));
 IResourceBuilder<PostgresDatabaseResource> _ = postgres.AddDatabase("skillschedule");
 
-IResourceBuilder<ProjectResource> resourceBuilder = builder.AddProject<Projects.Skill_Schedule_API>("skill-schedule-api")
+IResourceBuilder<ProjectResource> resourceBuilder = builder.AddProject<Projects.SkillScheduleAPI>("skill-schedule-api")
     .WithReference(postgres)
     .WaitFor(postgres);
 

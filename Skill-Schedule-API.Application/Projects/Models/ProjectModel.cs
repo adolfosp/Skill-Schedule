@@ -1,6 +1,6 @@
-﻿namespace Skill_Schedule_API.Infra.Models;
+namespace SkillScheduleAPI.Application.Projects.Models;
 
-internal record ProjectModel(int IdProject,
+public record ProjectModel(int IdProject,
                             string[] Technologies,
                             int Priority,
                             string[] Status,

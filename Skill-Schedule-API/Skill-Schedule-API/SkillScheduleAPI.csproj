@@ -6,12 +6,12 @@
     <ImplicitUsings>enable</ImplicitUsings>
 	  <AnalysisLevel>latest</AnalysisLevel>
 	  <AnalysisMode>Recommended</AnalysisMode>
-	  <RootNamespace>Skill_Schedule_API</RootNamespace>
+	  <RootNamespace>SkillScheduleAPI</RootNamespace>
     <UserSecretsId>01855d29-1893-4946-b2f9-9765a63c3926</UserSecretsId>
     <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
     <DockerComposeProjectPath>..\docker-compose.dcproj</DockerComposeProjectPath>
-	
-	  
+
+
   </PropertyGroup>
 
   <ItemGroup>

@@ -1,18 +1,14 @@
-using Skill_Schedule_API.Application.Projects.Interfaces.Infra;
-using Skill_Schedule_API.Domain;
-using Skill_Schedule_API.Infra.Contexts;
-using Skill_Schedule_API.Infra.Models;
+using Microsoft.EntityFrameworkCore;
+using SkillScheduleAPI.Application.Projects.Interfaces.Infra;
+using SkillScheduleAPI.Application.Projects.Models;
+using SkillScheduleAPI.Domain;
+using SkillScheduleAPI.Infra.Contexts;
 
-namespace Skill_Schedule_API.Infra.Projects;
+namespace SkillScheduleAPI.Infra.Projects;
 
-internal sealed class ProjectInfra : IProjectInfra
+internal sealed class ProjectInfra(DatabaseContext databaseContext) : IProjectInfra
 {
-    private readonly DatabaseContext _databaseContext;
-
-    public ProjectInfra(DatabaseContext databaseContext)
-    {
-        _databaseContext = databaseContext;
-    }
+    private readonly DatabaseContext _databaseContext = databaseContext;
 
     public async Task CreateProjectAsync(Project project, CancellationToken cancellationToken = default)
     {
@@ -30,5 +26,10 @@ internal sealed class ProjectInfra : IProjectInfra
 
         _ = await _databaseContext.Projects.AddAsync(projectModel, cancellationToken);
         _ = await _databaseContext.SaveChangesAsync(cancellationToken);
+    }
+
+    public async Task<ProjectModel?> GetProjectByNameAsync(string name, CancellationToken cancellationToken = default)
+    {
+        return await _databaseContext.Projects.Where(p => p.Name == name).FirstOrDefaultAsync(cancellationToken);
     }
 }
