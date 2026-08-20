@@ -1,6 +1,21 @@
 @Skill_Schedule_API_HostAddress = http://localhost:5228
 
-GET {{Skill_Schedule_API_HostAddress}}/weatherforecast/
+GET {{Skill_Schedule_API_HostAddress}}/health
 Accept: application/json
 
 ###
+
+POST {{Skill_Schedule_API_HostAddress}}/Project
+Content-Type: application/json
+
+{
+  "technologies": [".NET", "PostgreSQL"],
+  "priority": 1,
+  "status": ["Planned"],
+  "description": "Validates that the database migration was applied.",
+  "initialDate": "2026-08-20T12:00:00Z",
+  "deadline": "2026-08-27T12:00:00Z",
+  "tags": ["migration"],
+  "minutesByWeek": 120,
+  "name": "Migration validation 20260820-01"
+}

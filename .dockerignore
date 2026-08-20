@@ -1,0 +1,11 @@
+**/.env
+**/.git
+**/.vs
+**/.vscode
+**/bin
+**/obj
+**/TestResults
+**/*.user
+**/*.suo
+**/*.rsuser
+**/Dockerfile.original

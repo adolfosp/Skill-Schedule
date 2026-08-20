@@ -30,6 +30,7 @@ internal sealed class ProjectInfra(DatabaseContext databaseContext) : IProjectIn
 
     public async Task<ProjectModel?> GetProjectByNameAsync(string name, CancellationToken cancellationToken = default)
     {
-        return await _databaseContext.Projects.Where(p => p.Name == name).FirstOrDefaultAsync(cancellationToken);
+        return await _databaseContext.Projects.TagWith("GetProjectByNameAsync")
+                                              .Where(p => p.Name == name).FirstOrDefaultAsync(cancellationToken);
     }
 }

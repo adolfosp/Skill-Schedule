@@ -12,20 +12,24 @@ EXPOSE 8081
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["Skill-Schedule-API/Skill-Schedule-API.csproj", "Skill-Schedule-API/"]
-COPY ["Skill-Schedule-API.ServiceDefaults/Skill-Schedule-API.ServiceDefaults.csproj", "Skill-Schedule-API.ServiceDefaults/"]
-RUN dotnet restore "./Skill-Schedule-API/Skill-Schedule-API.csproj"
+COPY ["Skill-Schedule-API/Skill-Schedule-API/SkillScheduleAPI.csproj", "Skill-Schedule-API/Skill-Schedule-API/"]
+COPY ["Skill-Schedule-API/Skill-Schedule-API.ServiceDefaults/SkillScheduleAPI.ServiceDefaults.csproj", "Skill-Schedule-API/Skill-Schedule-API.ServiceDefaults/"]
+COPY ["Skill-Schedule-API.Application/SkillScheduleAPI.Application.csproj", "Skill-Schedule-API.Application/"]
+COPY ["Skill-Schedule-API.Contracts/SkillScheduleAPI.Contract.csproj", "Skill-Schedule-API.Contracts/"]
+COPY ["Skill-Schedule-API.Domain/SkillScheduleAPI.Domain.csproj", "Skill-Schedule-API.Domain/"]
+COPY ["Skill-Schedule-API.Infra/SkillScheduleAPI.Infra.csproj", "Skill-Schedule-API.Infra/"]
+RUN dotnet restore "./Skill-Schedule-API/Skill-Schedule-API/SkillScheduleAPI.csproj"
 COPY . .
-WORKDIR "/src/Skill-Schedule-API"
-RUN dotnet build "./Skill-Schedule-API.csproj" -c $BUILD_CONFIGURATION -o /app/build
+WORKDIR "/src/Skill-Schedule-API/Skill-Schedule-API"
+RUN dotnet build "./SkillScheduleAPI.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 # This stage is used to publish the service project to be copied to the final stage
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "./Skill-Schedule-API.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "./SkillScheduleAPI.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
 # This stage is used in production or when running from VS in regular mode (Default when not using the Debug configuration)
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
-ENTRYPOINT ["dotnet", "Skill-Schedule-API.dll"]
+ENTRYPOINT ["dotnet", "SkillScheduleAPI.dll"]

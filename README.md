@@ -56,6 +56,8 @@
 
 ## Commands
 
+See [Database migrations](docs/database-migrations.md) for the Entity Framework Core setup and commands used to create, inspect, and apply migrations.
+
 
 ## License
 

@@ -72,37 +72,37 @@ public sealed class ArchitectureTest
     [TestMethod]
     public void Application_Project_Should_Not_Reference_Infra_Project()
     {
-        XDocument document = LoadProject("Skill-Schedule-API.Application", "Skill-Schedule-API.Application.csproj");
+        XDocument document = LoadProject("Skill-Schedule-API.Application", "SkillScheduleAPI.Application.csproj");
 
-        Assert.IsFalse(HasProjectReference(document, "Skill-Schedule-API.Infra.csproj"));
+        Assert.IsFalse(HasProjectReference(document, "SkillScheduleAPI.Infra.csproj"));
     }
 
     [TestMethod]
     public void Infra_Project_Should_Reference_Application_Project()
     {
-        XDocument document = LoadProject("Skill-Schedule-API.Infra", "Skill-Schedule-API.Infra.csproj");
+        XDocument document = LoadProject("Skill-Schedule-API.Infra", "SkillScheduleAPI.Infra.csproj");
 
-        Assert.IsTrue(HasProjectReference(document, "Skill-Schedule-API.Application.csproj"));
+        Assert.IsTrue(HasProjectReference(document, "SkillScheduleAPI.Application.csproj"));
     }
 
     [TestMethod]
     public void Domain_Project_Should_Not_Reference_Outer_Layer_Projects()
     {
-        XDocument document = LoadProject("Skill-Schedule-API.Domain", "Skill-Schedule-API.Domain.csproj");
+        XDocument document = LoadProject("Skill-Schedule-API.Domain", "SkillScheduleAPI.Domain.csproj");
 
-        Assert.IsFalse(HasProjectReference(document, "Skill-Schedule-API.Application.csproj"));
-        Assert.IsFalse(HasProjectReference(document, "Skill-Schedule-API.Infra.csproj"));
-        Assert.IsFalse(HasProjectReference(document, "Skill-Schedule-API.Contract.csproj"));
+        Assert.IsFalse(HasProjectReference(document, "SkillScheduleAPI.Application.csproj"));
+        Assert.IsFalse(HasProjectReference(document, "SkillScheduleAPI.Infra.csproj"));
+        Assert.IsFalse(HasProjectReference(document, "SkillScheduleAPI.Contract.csproj"));
     }
 
     [TestMethod]
     public void Contracts_Project_Should_Not_Reference_Application_Domain_Or_Infra_Projects()
     {
-        XDocument document = LoadProject("Skill-Schedule-API.Contracts", "Skill-Schedule-API.Contract.csproj");
+        XDocument document = LoadProject("Skill-Schedule-API.Contracts", "SkillScheduleAPI.Contract.csproj");
 
-        Assert.IsFalse(HasProjectReference(document, "Skill-Schedule-API.Application.csproj"));
-        Assert.IsFalse(HasProjectReference(document, "Skill-Schedule-API.Domain.csproj"));
-        Assert.IsFalse(HasProjectReference(document, "Skill-Schedule-API.Infra.csproj"));
+        Assert.IsFalse(HasProjectReference(document, "SkillScheduleAPI.Application.csproj"));
+        Assert.IsFalse(HasProjectReference(document, "SkillScheduleAPI.Domain.csproj"));
+        Assert.IsFalse(HasProjectReference(document, "SkillScheduleAPI.Infra.csproj"));
     }
 
     private static XDocument LoadProject(string projectFolder, string projectFileName)

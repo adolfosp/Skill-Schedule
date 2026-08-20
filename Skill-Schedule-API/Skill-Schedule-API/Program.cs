@@ -14,12 +14,19 @@ builder.Services.AddOpenApi();
 #region Dependency Injection
 
 builder.Services.AddApplicationDependencyInjection();
-builder.Services.AddInfraDependencyInjection();
+builder.Services.AddInfraDependencyInjection(
+    builder.Configuration.GetConnectionString("skillschedule")
+        ?? builder.Configuration["POSTGRES_URI"]);
 
 #endregion
 
 
 WebApplication app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    await app.Services.MigrateDatabaseAsync();
+}
 
 app.MapDefaultEndpoints();
 

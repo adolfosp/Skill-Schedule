@@ -9,11 +9,15 @@ namespace SkillScheduleAPI.Infra.DI;
 public static class InfraDependencyInjection
 {
     public static void AddInfraDependencyInjection(
-        this IServiceCollection services)
+        this IServiceCollection services,
+        string? connectionString)
     {
-        string? connectionString = Environment.GetEnvironmentVariable("POSTGRES_URI");
-
-        ArgumentNullException.ThrowIfNullOrEmpty(connectionString);
+        if (string.IsNullOrWhiteSpace(connectionString))
+        {
+            throw new InvalidOperationException(
+                "Database connection string was not configured. " +
+                "Set 'ConnectionStrings:skillschedule' or the 'POSTGRES_URI' environment variable.");
+        }
 
         _ = services.AddDbContext<DatabaseContext>(options =>
         {
@@ -31,4 +35,13 @@ public static class InfraDependencyInjection
         _ = services.AddScoped<IProjectInfra, ProjectInfra>();
     }
 
+    public static async Task MigrateDatabaseAsync(
+        this IServiceProvider services,
+        CancellationToken cancellationToken = default)
+    {
+        await using AsyncServiceScope scope = services.CreateAsyncScope();
+        DatabaseContext databaseContext = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
+
+        await databaseContext.Database.MigrateAsync(cancellationToken);
+    }
 }
