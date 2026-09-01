@@ -1,8 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
-using Skill_Schedule_API.Application.Common;
+using SkillScheduleAPI.Application.Common;
 using SkillScheduleAPI.Application.Projects.Interfaces.Services;
 using SkillScheduleAPI.Contracts;
-using SkillScheduleAPI.Domain;
 
 namespace SkillScheduleAPI.Controllers;
 
@@ -17,19 +16,7 @@ public class ProjectController(IProjectService projectService) : ControllerBase
         [FromBody] ProjectDto dto,
         CancellationToken cancellationToken)
     {
-        Project project = new(
-            0,
-            dto.Technologies,
-            dto.Priority,
-            dto.Status,
-            dto.Description,
-            dto.InitialDate,
-            dto.Deadline,
-            dto.Tags,
-            dto.MinutesByWeek,
-            dto.Name);
-
-        Result result = await _projectService.CreateProjectAsync(project, cancellationToken);
+        Result result = await _projectService.CreateProjectAsync(dto, cancellationToken);
 
         if (!result.IsSuccess)
         {
@@ -37,5 +24,41 @@ public class ProjectController(IProjectService projectService) : ControllerBase
         }
 
         return Created();
+    }
+
+    [HttpDelete]
+    public async Task<IActionResult> DeleteProjectAsync(int id, CancellationToken cancellationToken)
+    {
+        Result result = await _projectService.DeleteProjectAsync(id, cancellationToken);
+
+        if (!result.IsSuccess)
+        {
+            return BadRequest(new { result.Message });
+        }
+
+        return NoContent();
+    }
+
+    [HttpGet("{name}")]
+    public async Task<IActionResult> ListProjectByNameAsync(string name, CancellationToken cancellationToken)
+    {
+        Result result = await _projectService.ListProjectByNameAsync(name, cancellationToken);
+        if (!result.IsSuccess)
+        {
+            return BadRequest(new { result.Message });
+        }
+        return Ok(result.Data);
+    }
+
+    [HttpPatch]
+    public async Task<IActionResult> UpdateProjectAsync([FromBody] ProjectDto projectDto, CancellationToken cancellationToken)
+    {
+        Result result = await _projectService.UpdateProjectAsync(projectDto, cancellationToken);
+        if (!result.IsSuccess)
+        {
+            return BadRequest(new { result.Message });
+        }
+        return Ok(result.Data);
+
     }
 }

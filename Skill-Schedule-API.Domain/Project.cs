@@ -22,15 +22,5 @@ public class Project(
     public string[] Tags { get; init; } = tags;
     public int MinutesByWeek { get; init; } = minutesByWeek;
     public string Name { get; init; } = name;
-
-    public (bool HasError, List<string> ErrorMessages) IsValid()
-    {
-        List<string> list = [];
-
-        if (InitialDate <= Deadline)
-            list.Add($"{nameof(InitialDate)} doesn't be less or equal than {nameof(Deadline)}");
-
-        return (list.Count > 1, list);
-    }
 }
 
