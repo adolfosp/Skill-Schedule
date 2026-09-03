@@ -9,13 +9,26 @@ POST {{Skill_Schedule_API_HostAddress}}/Project
 Content-Type: application/json
 
 {
-  "technologies": [".NET", "PostgreSQL"],
-  "priority": 1,
-  "status": ["Planned"],
-  "description": "Validates that the database migration was applied.",
-  "initialDate": "2026-08-20T12:00:00Z",
-  "deadline": "2026-08-27T12:00:00Z",
-  "tags": ["migration"],
-  "minutesByWeek": 120,
-  "name": "Migration validation 20260820-01"
+  "technologies": [
+    "C#",
+    ".NET 10",
+    "MongoDB",
+    "Docker"
+  ],
+  "priority": 2,
+  "status": [
+    "Em desenvolvimento",
+    "Prioritário"
+  ],
+  "description": "API para gerenciamento de projetos e acompanhamento de progresso.",
+  "initialDate": "2026-09-03T00:00:00Z",
+  "deadline": "2026-12-31T23:59:59Z",
+  "tags": [
+    "backend",
+    "api",
+    "dotnet",
+    "mongodb"
+  ],
+  "minutesByWeek": 300,
+  "name": "Project Manager API"
 }

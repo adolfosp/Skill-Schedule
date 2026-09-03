@@ -20,7 +20,7 @@ public class ProjectController(IProjectService projectService) : ControllerBase
 
         if (!result.IsSuccess)
         {
-            return BadRequest(new { result.Message });
+            return BadRequest(new { result.Message, result.Data });
         }
 
         return Created();

@@ -1,5 +1,6 @@
 using Scalar.AspNetCore;
 using SkillScheduleAPI.Application.DI;
+using SkillScheduleAPI.Extensions;
 using SkillScheduleAPI.Infra.DI;
 using SkillScheduleAPI.ServiceDefaults;
 
@@ -8,8 +9,7 @@ WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 builder.AddServiceDefaults();
 
 
-builder.Services.AddControllers();
-builder.Services.AddOpenApi();
+builder.Services.AddConfigurationAboutControllers();
 
 #region Dependency Injection
 
