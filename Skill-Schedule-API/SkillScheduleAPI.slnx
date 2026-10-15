@@ -1,4 +1,8 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="../AGENTS.md" />
+    <File Path="../README.md" />
+  </Folder>
   <Project Path="../Skill-Schedule-API.Application/SkillScheduleAPI.Application.csproj" Id="8a7c0cb9-5404-409b-9c9a-434990c9e753" />
   <Project Path="../Skill-Schedule-API.Contracts/SkillScheduleAPI.Contract.csproj" Id="67203460-2376-42ee-8153-a28eac946605" />
   <Project Path="../Skill-Schedule-API.Domain/SkillScheduleAPI.Domain.csproj" Id="2f5d2bfc-5b57-4cfa-bce4-3549bc33808b" />

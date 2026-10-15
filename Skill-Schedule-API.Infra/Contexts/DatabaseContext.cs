@@ -58,6 +58,21 @@ internal class DatabaseContext(DbContextOptions<DatabaseContext> options) : DbCo
                 .HasColumnName("name")
                 .HasMaxLength(255)
                 .IsRequired();
+
+            _ = entity.Property(p => p.CreatedAt)
+                .HasColumnName("created_at")
+                .IsRequired();
+
+            _ = entity.Property(p => p.UpdatedAt)
+                .HasColumnName("updated_at")
+                .IsRequired();
+
+            _ = entity.Property(p => p.Active)
+                .HasColumnName("active")
+                .IsRequired();
+
+            // Soft-deleted projects are hidden from every query.
+            _ = entity.HasQueryFilter(p => p.Active);
         });
     }
 }

@@ -5,10 +5,10 @@ namespace SkillScheduleAPI.Application.Projects.Models;
 
 internal static class Mappers
 {
-    public static Project ToDomain(this ProjectDto projectDto)
+    public static Project ToDomain(this ProjectDto projectDto, int idProject = 0)
     {
         return new Project(
-            0,
+            idProject,
             projectDto.Technologies,
             projectDto.Priority,
             projectDto.Status,

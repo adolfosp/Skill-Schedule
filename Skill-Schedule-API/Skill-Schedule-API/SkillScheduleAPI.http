@@ -1,18 +1,28 @@
 @Skill_Schedule_API_HostAddress = http://localhost:5228
+@ProjectId = 1
+@ProjectName = Project-Manager-API
+
+### Health check
 
 GET {{Skill_Schedule_API_HostAddress}}/health
 Accept: application/json
 
-###
+### Liveness check
+
+GET {{Skill_Schedule_API_HostAddress}}/alive
+Accept: application/json
+
+### Create project
 
 POST {{Skill_Schedule_API_HostAddress}}/Project
 Content-Type: application/json
+Accept: application/json
 
 {
   "technologies": [
     "C#",
     ".NET 10",
-    "MongoDB",
+    "PostgreSQL",
     "Docker"
   ],
   "priority": 2,
@@ -27,8 +37,48 @@ Content-Type: application/json
     "backend",
     "api",
     "dotnet",
-    "mongodb"
+    "postgresql"
   ],
   "minutesByWeek": 300,
-  "name": "Project Manager API"
+  "name": "{{ProjectName}}"
+}
+
+### Delete project by ID
+
+DELETE {{Skill_Schedule_API_HostAddress}}/Project?id={{ProjectId}}
+Accept: application/json
+
+### Get project by name
+
+GET {{Skill_Schedule_API_HostAddress}}/Project/{{ProjectName}}
+Accept: application/json
+
+### Update project
+
+PATCH {{Skill_Schedule_API_HostAddress}}/Project
+Content-Type: application/json
+Accept: application/json
+
+{
+  "technologies": [
+    "C#",
+    ".NET 10",
+    "PostgreSQL",
+    "Docker"
+  ],
+  "priority": 1,
+  "status": [
+    "Em desenvolvimento"
+  ],
+  "description": "API atualizada para gerenciamento de projetos e acompanhamento de progresso.",
+  "initialDate": "2026-09-03T00:00:00Z",
+  "deadline": "2027-01-31T23:59:59Z",
+  "tags": [
+    "backend",
+    "api",
+    "dotnet",
+    "postgresql"
+  ],
+  "minutesByWeek": 360,
+  "name": "{{ProjectName}}"
 }

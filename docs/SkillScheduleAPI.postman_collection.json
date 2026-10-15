@@ -1,0 +1,202 @@
+{
+  "info": {
+    "_postman_id": "af4585f9-25c9-46f1-9aca-536c1e96fcc1",
+    "name": "Skill Schedule API",
+    "description": "Requests for the Skill Schedule API. Controller routes are kept in sync with SkillScheduleAPI.http.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Liveness check",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/alive",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "alive"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Project",
+      "item": [
+        {
+          "name": "Create project",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"technologies\": [\n    \"C#\",\n    \".NET 10\",\n    \"PostgreSQL\",\n    \"Docker\"\n  ],\n  \"priority\": 2,\n  \"status\": [\n    \"Em desenvolvimento\",\n    \"Prioritário\"\n  ],\n  \"description\": \"API para gerenciamento de projetos e acompanhamento de progresso.\",\n  \"initialDate\": \"2026-09-03T00:00:00Z\",\n  \"deadline\": \"2026-12-31T23:59:59Z\",\n  \"tags\": [\n    \"backend\",\n    \"api\",\n    \"dotnet\",\n    \"postgresql\"\n  ],\n  \"minutesByWeek\": 300,\n  \"name\": \"{{projectName}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/Project",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Project"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete project by ID",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/Project?id={{projectId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Project"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "{{projectId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get project by name",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/Project/{{projectName}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Project",
+                "{{projectName}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update project",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"technologies\": [\n    \"C#\",\n    \".NET 10\",\n    \"PostgreSQL\",\n    \"Docker\"\n  ],\n  \"priority\": 1,\n  \"status\": [\n    \"Em desenvolvimento\"\n  ],\n  \"description\": \"API atualizada para gerenciamento de projetos e acompanhamento de progresso.\",\n  \"initialDate\": \"2026-09-03T00:00:00Z\",\n  \"deadline\": \"2027-01-31T23:59:59Z\",\n  \"tags\": [\n    \"backend\",\n    \"api\",\n    \"dotnet\",\n    \"postgresql\"\n  ],\n  \"minutesByWeek\": 360,\n  \"name\": \"{{projectName}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/Project",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "Project"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5228",
+      "type": "string"
+    },
+    {
+      "key": "projectId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "projectName",
+      "value": "Project-Manager-API",
+      "type": "string"
+    }
+  ]
+}

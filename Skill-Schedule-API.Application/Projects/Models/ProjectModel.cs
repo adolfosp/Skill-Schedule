@@ -9,4 +9,7 @@ public record ProjectModel(int IdProject,
                             DateTime Deadline,
                             string[] Tags,
                             int MinutesByWeek,
-                            string Name);
+                            string Name,
+                            DateTime CreatedAt,
+                            DateTime UpdatedAt,
+                            bool Active);

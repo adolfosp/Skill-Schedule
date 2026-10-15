@@ -23,7 +23,7 @@ public class ProjectController(IProjectService projectService) : ControllerBase
             return BadRequest(new { result.Message, result.Data });
         }
 
-        return Created();
+        return Created("", new { result.Message, result.Data });
     }
 
     [HttpDelete]

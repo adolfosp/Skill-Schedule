@@ -17,6 +17,7 @@ Skill Schedule is a study routine organization project. The backend is a .NET AP
 
 ## Development Notes
 
+- Always use English in code and documentation, including identifiers, comments, file contents, API request descriptions, and newly added technical text.
 - Keep layer boundaries clear:
   - API controllers should orchestrate HTTP concerns.
   - Application should contain use-case coordination.
@@ -27,6 +28,14 @@ Skill Schedule is a study routine organization project. The backend is a .NET AP
 - Keep nullable reference types enabled and avoid suppressions unless the reason is explicit.
 - Use dependency injection extensions already present in each layer when adding services.
 - Do not remove or overwrite in-progress user changes without explicit approval.
+
+## API Request Documentation
+
+- Whenever an API route is created or changed, update both request collections:
+  - `Skill-Schedule-API/Skill-Schedule-API/SkillScheduleAPI.http`.
+  - `docs/SkillScheduleAPI.postman_collection.json`.
+- Keep every controller route represented in both files, including its HTTP method, path, parameters, headers, and example request body when applicable.
+- Keep shared base URLs and reusable example values in variables so the requests remain easy to run locally.
 
 ## Formatting
 

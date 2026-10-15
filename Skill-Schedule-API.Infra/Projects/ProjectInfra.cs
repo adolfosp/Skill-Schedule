@@ -10,8 +10,10 @@ internal sealed class ProjectInfra(DatabaseContext databaseContext) : IProjectIn
 {
     private readonly DatabaseContext _databaseContext = databaseContext;
 
-    public async Task CreateProjectAsync(Project project, CancellationToken cancellationToken = default)
+    public async Task<ProjectModel> CreateProjectAsync(Project project, CancellationToken cancellationToken = default)
     {
+        DateTime now = DateTime.UtcNow;
+
         ProjectModel projectModel = new(
             project.IdProject,
             project.Technologies,
@@ -22,16 +24,24 @@ internal sealed class ProjectInfra(DatabaseContext databaseContext) : IProjectIn
             project.Deadline,
             project.Tags,
             project.MinutesByWeek,
-            project.Name);
+            project.Name,
+            CreatedAt: now,
+            UpdatedAt: now,
+            Active: true);
 
         _ = await _databaseContext.Projects.AddAsync(projectModel, cancellationToken);
         _ = await _databaseContext.SaveChangesAsync(cancellationToken);
+
+        return projectModel;
     }
 
-    public async Task<bool> DeleteProjectAsync(int id, CancellationToken cancellationToken = default)
+    public async Task<bool> DeleteProjectByIdAsync(int id, CancellationToken cancellationToken = default)
     {
-        int resultado = await _databaseContext.Projects.Where(p => p.IdProject == id)
-                                            .ExecuteDeleteAsync(cancellationToken);
+        int resultado = await _databaseContext.Projects.TagWith("DeleteProjectByIdAsync")
+                                                       .Where(p => p.IdProject == id)
+                                                       .ExecuteUpdateAsync(s => s.SetProperty(p => p.Active, false)
+                                                                                 .SetProperty(p => p.UpdatedAt, DateTime.UtcNow),
+                                                                           cancellationToken);
         return resultado > 0;
     }
 
@@ -41,31 +51,23 @@ internal sealed class ProjectInfra(DatabaseContext databaseContext) : IProjectIn
                                               .Where(p => p.Name == name).FirstOrDefaultAsync(cancellationToken);
     }
 
-    public async Task<ProjectModel> UpdateProjectAsync(Project project, CancellationToken cancellationToken = default)
+    public async Task<ProjectModel?> UpdateProjectByIdAsync(Project project, CancellationToken cancellationToken = default)
     {
-        ProjectModel projectModel = new(
-            project.IdProject,
-            project.Technologies,
-            project.Priority,
-            project.Status,
-            project.Description,
-            project.InitialDate,
-            project.Deadline,
-            project.Tags,
-            project.MinutesByWeek,
-            project.Name);
-
-        _ = await _databaseContext.Projects.Where(p => p.IdProject == project.IdProject)
-                                           .ExecuteUpdateAsync(s => s.SetProperty(p => p.Technologies, projectModel.Technologies)
-                                                                     .SetProperty(p => p.Priority, projectModel.Priority)
-                                                                     .SetProperty(p => p.Status, projectModel.Status)
-                                                                     .SetProperty(p => p.Description, projectModel.Description)
-                                                                     .SetProperty(p => p.InitialDate, projectModel.InitialDate)
-                                                                     .SetProperty(p => p.Deadline, projectModel.Deadline)
-                                                                     .SetProperty(p => p.Tags, projectModel.Tags)
-                                                                     .SetProperty(p => p.MinutesByWeek, projectModel.MinutesByWeek)
-                                                                     .SetProperty(p => p.Name, projectModel.Name),
+        _ = await _databaseContext.Projects.TagWith("UpdateProjectByIdAsync").Where(p => p.IdProject == project.IdProject)
+                                           .ExecuteUpdateAsync(s => s.SetProperty(p => p.Technologies, project.Technologies)
+                                                                     .SetProperty(p => p.Priority, project.Priority)
+                                                                     .SetProperty(p => p.Status, project.Status)
+                                                                     .SetProperty(p => p.Description, project.Description)
+                                                                     .SetProperty(p => p.InitialDate, project.InitialDate)
+                                                                     .SetProperty(p => p.Deadline, project.Deadline)
+                                                                     .SetProperty(p => p.Tags, project.Tags)
+                                                                     .SetProperty(p => p.MinutesByWeek, project.MinutesByWeek)
+                                                                     .SetProperty(p => p.Name, project.Name)
+                                                                     .SetProperty(p => p.UpdatedAt, DateTime.UtcNow),
                                                  cancellationToken);
-        return projectModel;
+
+        return await _databaseContext.Projects.TagWith("UpdateProjectByIdAsync")
+                                              .AsNoTracking()
+                                              .FirstOrDefaultAsync(p => p.IdProject == project.IdProject, cancellationToken);
     }
 }

@@ -27,7 +27,9 @@ public sealed class ProjectService(IProjectInfra projectInfra, ILogger<ProjectSe
             if (existingProject != null)
                 return Result.Failure("Já existe um projeto com esse nome.");
 
-            await projectInfra.CreateProjectAsync(projectDto.ToDomain(), cancellationToken);
+            ProjectModel project = await projectInfra.CreateProjectAsync(projectDto.ToDomain(), cancellationToken);
+
+            return Result.Success("Projeto criado com sucesso.", project);
 
         }
         catch (Exception ex)
@@ -37,7 +39,6 @@ public sealed class ProjectService(IProjectInfra projectInfra, ILogger<ProjectSe
             return Result.Failure("Houve um erro ao criar o projeto");
         }
 
-        return Result.Success("Projeto criado com sucesso.");
     }
 
     public async Task<Result> DeleteProjectAsync(
@@ -46,7 +47,7 @@ public sealed class ProjectService(IProjectInfra projectInfra, ILogger<ProjectSe
     {
         try
         {
-            bool deleted = await projectInfra.DeleteProjectAsync(id, cancellationToken);
+            bool deleted = await projectInfra.DeleteProjectByIdAsync(id, cancellationToken);
             if (!deleted)
             {
                 return Result.Failure("Projeto não encontrado.");
@@ -90,17 +91,25 @@ public sealed class ProjectService(IProjectInfra projectInfra, ILogger<ProjectSe
 
         try
         {
-            ProjectModel updatedProject = await projectInfra.UpdateProjectAsync(projectDto.ToDomain(), cancellationToken);
+            ProjectModel? project = await projectInfra.GetProjectByNameAsync(projectDto.Name, cancellationToken);
+
+            if (project == null)
+            {
+                return Result.Failure("Projeto não encontrado.");
+            }
+
+            ProjectModel? updatedProject = await projectInfra.UpdateProjectByIdAsync(projectDto.ToDomain(project.IdProject), cancellationToken);
             if (updatedProject == null)
             {
                 return Result.Failure("Não foi possível atualizar o projeto.");
             }
+
+            return Result.Success("Projeto atualizado com sucesso.", updatedProject);
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Houve um erro ao atualizar o projeto. Mensagem: {Mensagem}", ex.Message);
             return Result.Failure("Houve um erro ao atualizar o projeto");
         }
-        return Result.Success("Projeto atualizado com sucesso.");
     }
 }
