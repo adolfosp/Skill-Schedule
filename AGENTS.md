@@ -4,6 +4,15 @@
 
 Skill Schedule is a study routine organization project. The backend is a .NET API solution with separate projects for API, application, contracts, domain, infrastructure, Aspire app host, service defaults, and infrastructure tests.
 
+## Product Context
+
+Read these before planning or changing behavior:
+
+- `docs/product/vision.md`: purpose and principles.
+- `docs/product/domain-model.md`: entities, enums and business rules.
+- `docs/product/roadmap.md`: what each version delivers.
+- `docs/adr/`: decisions already taken. Do not contradict them without a new ADR.
+
 ## Repository Layout
 
 - `Skill-Schedule-API/Skill-Schedule-API.slnx`: main solution file.

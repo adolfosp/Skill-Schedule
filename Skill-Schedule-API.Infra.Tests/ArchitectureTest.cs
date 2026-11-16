@@ -14,21 +14,30 @@ public sealed class ArchitectureTest
     [TestMethod]
     public void Application_Should_Not_Have_Code_Dependency_On_Infra()
     {
-        bool result = Types
-            .InAssembly(typeof(ProjectService).Assembly)
+        // Arrange
+        Types types = Types
+            .InAssembly(typeof(ProjectService).Assembly);
+
+        // Act
+        bool result = types
             .ShouldNot()
-            .HaveDependencyOn("Skill_Schedule_API.Infra")
+            .HaveDependencyOn("SkillScheduleAPI.Infra")
             .GetResult()
             .IsSuccessful;
 
+        // Assert
         Assert.IsTrue(result);
     }
 
     [TestMethod]
     public void Domain_Should_Not_Have_Code_Dependency_On_Application_Infra_Or_Contracts()
     {
-        bool result = Types
-            .InAssembly(typeof(Project).Assembly)
+        // Arrange
+        Types types = Types
+            .InAssembly(typeof(Project).Assembly);
+
+        // Act
+        bool result = types
             .ShouldNot()
             .HaveDependencyOnAny(
                 "SkillScheduleAPI.Application",
@@ -37,14 +46,19 @@ public sealed class ArchitectureTest
             .GetResult()
             .IsSuccessful;
 
+        // Assert
         Assert.IsTrue(result);
     }
 
     [TestMethod]
     public void Contracts_Should_Not_Have_Code_Dependency_On_Application_Domain_Or_Infra()
     {
-        bool result = Types
-            .InAssembly(typeof(ProjectDto).Assembly)
+        // Arrange
+        Types types = Types
+            .InAssembly(typeof(ProjectDto).Assembly);
+
+        // Act
+        bool result = types
             .ShouldNot()
             .HaveDependencyOnAny(
                 "SkillScheduleAPI.Application",
@@ -53,56 +67,86 @@ public sealed class ArchitectureTest
             .GetResult()
             .IsSuccessful;
 
+        // Assert
         Assert.IsTrue(result);
     }
 
     [TestMethod]
     public void Infra_Should_Not_Have_Code_Dependency_On_Contracts()
     {
-        bool result = Types
-            .InAssembly(typeof(DatabaseContext).Assembly)
+        // Arrange
+        Types types = Types
+            .InAssembly(typeof(DatabaseContext).Assembly);
+
+        // Act
+        bool result = types
             .ShouldNot()
             .HaveDependencyOn("SkillScheduleAPI.Contracts")
             .GetResult()
             .IsSuccessful;
 
+        // Assert
         Assert.IsTrue(result);
     }
 
     [TestMethod]
     public void Application_Project_Should_Not_Reference_Infra_Project()
     {
+        // Arrange
         XDocument document = LoadProject("Skill-Schedule-API.Application", "SkillScheduleAPI.Application.csproj");
 
-        Assert.IsFalse(HasProjectReference(document, "SkillScheduleAPI.Infra.csproj"));
+        // Act
+        bool hasInfraReference = HasProjectReference(document, "SkillScheduleAPI.Infra.csproj");
+
+        // Assert
+        Assert.IsFalse(hasInfraReference);
     }
 
     [TestMethod]
     public void Infra_Project_Should_Reference_Application_Project()
     {
+        // Arrange
         XDocument document = LoadProject("Skill-Schedule-API.Infra", "SkillScheduleAPI.Infra.csproj");
 
-        Assert.IsTrue(HasProjectReference(document, "SkillScheduleAPI.Application.csproj"));
+        // Act
+        bool hasApplicationReference = HasProjectReference(document, "SkillScheduleAPI.Application.csproj");
+
+        // Assert
+        Assert.IsTrue(hasApplicationReference);
     }
 
     [TestMethod]
     public void Domain_Project_Should_Not_Reference_Outer_Layer_Projects()
     {
+        // Arrange
         XDocument document = LoadProject("Skill-Schedule-API.Domain", "SkillScheduleAPI.Domain.csproj");
 
-        Assert.IsFalse(HasProjectReference(document, "SkillScheduleAPI.Application.csproj"));
-        Assert.IsFalse(HasProjectReference(document, "SkillScheduleAPI.Infra.csproj"));
-        Assert.IsFalse(HasProjectReference(document, "SkillScheduleAPI.Contract.csproj"));
+        // Act
+        bool hasApplicationReference = HasProjectReference(document, "SkillScheduleAPI.Application.csproj");
+        bool hasInfraReference = HasProjectReference(document, "SkillScheduleAPI.Infra.csproj");
+        bool hasContractReference = HasProjectReference(document, "SkillScheduleAPI.Contract.csproj");
+
+        // Assert
+        Assert.IsFalse(hasApplicationReference);
+        Assert.IsFalse(hasInfraReference);
+        Assert.IsFalse(hasContractReference);
     }
 
     [TestMethod]
     public void Contracts_Project_Should_Not_Reference_Application_Domain_Or_Infra_Projects()
     {
+        // Arrange
         XDocument document = LoadProject("Skill-Schedule-API.Contracts", "SkillScheduleAPI.Contract.csproj");
 
-        Assert.IsFalse(HasProjectReference(document, "SkillScheduleAPI.Application.csproj"));
-        Assert.IsFalse(HasProjectReference(document, "SkillScheduleAPI.Domain.csproj"));
-        Assert.IsFalse(HasProjectReference(document, "SkillScheduleAPI.Infra.csproj"));
+        // Act
+        bool hasApplicationReference = HasProjectReference(document, "SkillScheduleAPI.Application.csproj");
+        bool hasDomainReference = HasProjectReference(document, "SkillScheduleAPI.Domain.csproj");
+        bool hasInfraReference = HasProjectReference(document, "SkillScheduleAPI.Infra.csproj");
+
+        // Assert
+        Assert.IsFalse(hasApplicationReference);
+        Assert.IsFalse(hasDomainReference);
+        Assert.IsFalse(hasInfraReference);
     }
 
     private static XDocument LoadProject(string projectFolder, string projectFileName)

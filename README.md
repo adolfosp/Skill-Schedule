@@ -32,6 +32,8 @@
 
 ## About the project
 
+Skill Schedule is a personal platform to organize studies, technologies, projects and POCs, and also a lab to practice engineering technologies and practices.
+Read the full context in [docs/README.md](docs/README.md): [vision](docs/product/vision.md), [domain model](docs/product/domain-model.md), [roadmap (V1 to V3)](docs/product/roadmap.md) and [decisions](docs/adr/README.md).
 
 ## Planning of versions
 
