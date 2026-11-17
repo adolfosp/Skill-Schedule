@@ -12,6 +12,7 @@ Short records of decisions that shape the project. Each file has the context, th
 | [0006](0006-angular-frontend.md) | Angular is the front-end. |
 | [0007](0007-learning-lab-principle.md) | The project is a learning lab: complexity must be intentional. |
 | [0008](0008-design-north-star.md) | The design is the north star; V1 is a vertical slice. |
+| [0009](0009-jenkins-ci.md) | CI and CD run on the author's Jenkins, not on GitHub Actions. |
 
 ## Template
 

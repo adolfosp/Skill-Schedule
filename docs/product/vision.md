@@ -41,5 +41,5 @@ The system must answer easily:
 - **Local environment:** Docker Compose and .NET Aspire.
 - **Front-end:** Angular (decided, not created yet). See [ADR-0006](../adr/0006-angular-frontend.md).
 - **Implemented so far:** only the `Project` entity (create, update by name, soft delete, get by name).
-- **CI:** none yet (`.github/workflows` is empty).
+- **CI/CD:** none yet. It will use the author's Jenkins. See [ADR-0009](../adr/0009-jenkins-ci.md).
 - **Authentication:** none.

@@ -46,6 +46,14 @@ Read these before planning or changing behavior:
 - Keep every controller route represented in both files, including its HTTP method, path, parameters, headers, and example request body when applicable.
 - Keep shared base URLs and reusable example values in variables so the requests remain easy to run locally.
 
+## Container and Infrastructure Resource Limits
+
+- Whenever a Docker Compose file, Docker Swarm stack, Kubernetes manifest, or any other container orchestration or deployment technology is created or changed, declare explicit resource limits for every service.
+- Set CPU and memory limits (and reservations when the technology supports them) to the minimum viable values the service needs to run, never generous or unlimited defaults.
+- Rationale: running with minimal hardware exposes memory leaks, slow startups, inefficient queries, and capacity problems early in development, instead of only in production.
+- Raise a limit only when there is measured evidence that the service needs more, and document the reason next to the value (for example, in a comment).
+- Keep limits configurable through variables or environment files when the technology allows, so they can be tuned per environment without editing the manifest.
+
 ## Formatting
 
 - Visual Studio should read the root `.editorconfig`.
