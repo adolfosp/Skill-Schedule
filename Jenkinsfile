@@ -75,4 +75,26 @@ pipeline {
       }
     }
   }
+
+  post {
+    failure {
+      script {
+        // NOTIFY_EMAIL is a global environment variable defined in Jenkins (Manage Jenkins > System).
+        if (env.NOTIFY_EMAIL) {
+          mail to: env.NOTIFY_EMAIL,
+               subject: "FAILED: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+               body: "The build failed. ${env.BUILD_URL}console"
+        }
+      }
+    }
+    fixed {
+      script {
+        if (env.NOTIFY_EMAIL) {
+          mail to: env.NOTIFY_EMAIL,
+               subject: "FIXED: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+               body: "The build is passing again. ${env.BUILD_URL}"
+        }
+      }
+    }
+  }
 }
