@@ -75,10 +75,4 @@ pipeline {
       }
     }
   }
-
-  post {
-    always {
-      deleteDir()
-    }
-  }
 }
