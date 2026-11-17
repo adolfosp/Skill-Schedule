@@ -10,7 +10,6 @@ pipeline {
 
   options {
     timeout(time: 20, unit: 'MINUTES')
-    timestamps()
     disableConcurrentBuilds()
     buildDiscarder(logRotator(numToKeepStr: '20'))
   }
@@ -79,7 +78,7 @@ pipeline {
 
   post {
     always {
-      cleanWs(deleteDirs: true, notFailBuild: true)
+      deleteDir()
     }
   }
 }
