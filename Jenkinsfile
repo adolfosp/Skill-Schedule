@@ -1,4 +1,19 @@
 // Continuous integration pipeline for Skill Schedule. See docs/adr/0009-jenkins-ci.md.
+
+// Returns the commit authors of the current build, or the user who started it manually.
+@NonCPS
+def buildAuthors() {
+  def authors = [] as Set
+  currentBuild.changeSets.each { changeSet ->
+    changeSet.items.each { entry -> authors << entry.author.fullName }
+  }
+  if (authors.isEmpty()) {
+    def user = currentBuild.getBuildCauses('hudson.model.Cause$UserIdCause')
+    return user ? user[0].userName : 'unknown'
+  }
+  return authors.join(', ')
+}
+
 pipeline {
   agent {
     docker {
@@ -82,8 +97,8 @@ pipeline {
         // NOTIFY_EMAIL is a global environment variable defined in Jenkins (Manage Jenkins > System).
         if (env.NOTIFY_EMAIL) {
           mail to: env.NOTIFY_EMAIL,
-               subject: "FAILED: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
-               body: "The build failed. ${env.BUILD_URL}console"
+               subject: "[Skill Schedule] FAILED: build #${env.BUILD_NUMBER} (by ${buildAuthors()})",
+               body: "The build failed. Author: ${buildAuthors()}. ${env.BUILD_URL}console"
         }
       }
     }
@@ -91,8 +106,8 @@ pipeline {
       script {
         if (env.NOTIFY_EMAIL) {
           mail to: env.NOTIFY_EMAIL,
-               subject: "FIXED: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
-               body: "The build is passing again. ${env.BUILD_URL}"
+               subject: "[Skill Schedule] FIXED: build #${env.BUILD_NUMBER} (by ${buildAuthors()})",
+               body: "The build is passing again. Author: ${buildAuthors()}. ${env.BUILD_URL}"
         }
       }
     }
