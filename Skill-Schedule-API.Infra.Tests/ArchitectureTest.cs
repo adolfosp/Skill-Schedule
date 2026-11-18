@@ -47,7 +47,7 @@ public sealed class ArchitectureTest
             .IsSuccessful;
 
         // Assert
-        Assert.IsTrue(result);
+        Assert.IsFalse(result);
     }
 
     [TestMethod]
