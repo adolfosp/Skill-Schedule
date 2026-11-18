@@ -29,11 +29,6 @@ pipeline {
     buildDiscarder(logRotator(numToKeepStr: '20'))
   }
 
-  triggers {
-    // Fallback when Jenkins cannot receive GitHub webhooks. Harmless if a webhook is also configured.
-    pollSCM('H/5 * * * *')
-  }
-
   environment {
     SOLUTION = 'Skill-Schedule-API/SkillScheduleAPI.slnx'
     CONFIGURATION = 'Release'
@@ -67,6 +62,13 @@ pipeline {
       }
       post {
         always {
+          // Convert trx to JUnit so Jenkins can show the test results.
+          sh '''
+            export PATH="$PATH:$HOME/.dotnet/tools"
+            dotnet tool install --global trx2junit || true
+            find "$WORKSPACE/TestResults" -name '*.trx' -exec trx2junit {} + || true
+          '''
+          junit testResults: 'TestResults/**/*.xml', allowEmptyResults: true
           archiveArtifacts artifacts: 'TestResults/**/*.trx', allowEmptyArchive: true
         }
       }
