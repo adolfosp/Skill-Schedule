@@ -48,7 +48,7 @@ V4+ Continuous lab      -> open backlog of ideas
 | **E5 Identity and security** | OIDC/JWT with Keycloak, multi-user (`user_id`), rate limiting, secrets. |
 | **E6 Observability** | OpenTelemetry, Prometheus, Grafana, Serilog and Seq, health checks and alerts. |
 | **E7 Architecture and quality** | CQRS with MediatR, API versioning, Testcontainers, Pact, mutation testing, Playwright, static analysis. |
-| **E8 Data and performance** | Redis cache, query tuning, optimistic concurrency, PostgreSQL full-text search. |
+| **E8 Data and performance** | Redis cache, query tuning, pagination strategies (offset vs cursor), optimistic concurrency, PostgreSQL full-text search. |
 | **E9 Delivery and infrastructure** | Multi-stage Docker images, CD with Jenkins, Kubernetes with Helm. |
 | **E10 Advanced front-end** | Angular signals, NgRx, Storybook, accessibility and i18n, PWA. |
 | **E17 Alerts and real time** | Hangfire and Quartz, RabbitMQ with outbox, SignalR with Redis backplane, MongoDB notes and blockers, native WebSocket and SSE. |
