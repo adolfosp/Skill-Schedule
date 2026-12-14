@@ -8,6 +8,7 @@
   <Project Path="../Skill-Schedule-API.Domain/SkillScheduleAPI.Domain.csproj" Id="2f5d2bfc-5b57-4cfa-bce4-3549bc33808b" />
   <Project Path="../Skill-Schedule-API.Infra.Tests/SkillScheduleAPI.Infra.Tests.csproj" Id="c0f77fff-717e-4e31-8f3e-6da4e1a277fe" />
   <Project Path="../Skill-Schedule-API.Infra/SkillScheduleAPI.Infra.csproj" Id="c9d379da-e4ed-4650-9b87-486afda343f1" />
+  <Project Path="../SkillScheduleAPI.Contract.Tests/SkillScheduleAPI.Contract.Tests.csproj" Id="701019ea-bf4b-499d-8447-b40363a24c70" />
   <Project Path="docker-compose.dcproj">
     <Build />
   </Project>

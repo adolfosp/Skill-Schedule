@@ -1,6 +1,8 @@
+using System.Collections.ObjectModel;
 using Microsoft.EntityFrameworkCore;
 using SkillScheduleAPI.Application.Projects.Interfaces.Infra;
 using SkillScheduleAPI.Application.Projects.Models;
+using SkillScheduleAPI.Contracts;
 using SkillScheduleAPI.Domain;
 using SkillScheduleAPI.Infra.Contexts;
 
@@ -49,6 +51,20 @@ internal sealed class ProjectInfra(DatabaseContext databaseContext) : IProjectIn
     {
         return await _databaseContext.Projects.TagWith("GetProjectByNameAsync")
                                               .Where(p => p.Name == name).FirstOrDefaultAsync(cancellationToken);
+    }
+
+    public async Task<PagedResult<ProjectModel?>> GetProjectsByPaginationAsync(PaginationQuery paginationQuery, CancellationToken cancellationToken = default)
+    {
+        int totalRecords = await _databaseContext.Projects.CountAsync(cancellationToken);
+        int totalPages = (int)Math.Ceiling((decimal)totalRecords / paginationQuery.PageSize);
+
+        ReadOnlyCollection<ProjectModel?> results = await _databaseContext.Projects.TagWith("GetProjectsByPaginationAsync")
+                                     .Skip((paginationQuery.PageNumber) * paginationQuery.PageSize)
+                                     .Take(paginationQuery.PageSize)
+                                     .ToListAsync(cancellationToken)
+                                     .ContinueWith(t => new ReadOnlyCollection<ProjectModel?>(t.Result), cancellationToken);
+
+        return new PagedResult<ProjectModel?>(Items: results, PageNumber: paginationQuery.PageNumber, PageSize: paginationQuery.PageSize, TotalRecords: totalRecords);
     }
 
     public async Task<ProjectModel?> UpdateProjectByIdAsync(Project project, CancellationToken cancellationToken = default)

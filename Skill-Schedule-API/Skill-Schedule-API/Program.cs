@@ -1,5 +1,6 @@
 using Scalar.AspNetCore;
 using SkillScheduleAPI.Application.DI;
+using SkillScheduleAPI.Contracts.DI;
 using SkillScheduleAPI.Extensions;
 using SkillScheduleAPI.Infra.DI;
 using SkillScheduleAPI.ServiceDefaults;
@@ -13,6 +14,7 @@ builder.Services.AddConfigurationAboutControllers();
 
 #region Dependency Injection
 
+builder.Services.AddContractDependencyInjection();
 builder.Services.AddApplicationDependencyInjection();
 builder.Services.AddInfraDependencyInjection(
     builder.Configuration.GetConnectionString("skillschedule")

@@ -79,6 +79,24 @@ public sealed class ProjectService(IProjectInfra projectInfra, ILogger<ProjectSe
         }
     }
 
+
+
+    public async Task<Result> ListProjectsAsync(PaginationQuery pagedResult, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            PagedResult<ProjectModel?> result = await projectInfra.GetProjectsByPaginationAsync(pagedResult, cancellationToken);
+            return Result.Success("Projetos listados com sucesso.", result);
+
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Houve um erro ao listar os projetos. Mensagem: {Mensagem}", ex.Message);
+            return Result.Failure("Houve um erro ao listar os projetos");
+        }
+    }
+
+
     public async Task<Result> UpdateProjectAsync(
         ProjectDto projectDto,
         CancellationToken cancellationToken = default)

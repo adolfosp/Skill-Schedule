@@ -23,10 +23,10 @@ public class ProjectController(IProjectService projectService) : ControllerBase
             return BadRequest(new { result.Message, result.Data });
         }
 
-        return Created("", new { result.Message, result.Data });
+        return CreatedAtAction(actionName: nameof(ListProjectByNameAsync), routeValues: new { name = dto.Name }, new { result.Message, result.Data });
     }
 
-    [HttpDelete]
+    [HttpDelete("{id:int}")]
     public async Task<IActionResult> DeleteProjectAsync(int id, CancellationToken cancellationToken)
     {
         Result result = await _projectService.DeleteProjectAsync(id, cancellationToken);
@@ -40,7 +40,9 @@ public class ProjectController(IProjectService projectService) : ControllerBase
     }
 
     [HttpGet("{name}")]
-    public async Task<IActionResult> ListProjectByNameAsync(string name, CancellationToken cancellationToken)
+    [ActionName(nameof(ListProjectByNameAsync))]
+
+    public async Task<IActionResult> ListProjectByNameAsync([FromRoute] string name, CancellationToken cancellationToken)
     {
         Result result = await _projectService.ListProjectByNameAsync(name, cancellationToken);
         if (!result.IsSuccess)
@@ -60,5 +62,17 @@ public class ProjectController(IProjectService projectService) : ControllerBase
         }
         return Ok(result.Data);
 
+    }
+
+    [HttpGet("paged")]
+    public async Task<IActionResult> ListProjectsAsync([FromQuery] PaginationQuery pagedResult)
+    {
+
+        Result result = await _projectService.ListProjectsAsync(pagedResult);
+
+        if (!result.IsSuccess)
+            return BadRequest(new { result.Message });
+
+        return Ok(result.Data);
     }
 }
