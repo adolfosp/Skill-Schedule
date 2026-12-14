@@ -9,4 +9,5 @@ public interface IProjectService
     Task<Result> DeleteProjectAsync(int id, CancellationToken cancellationToken = default);
     Task<Result> ListProjectByNameAsync(string name, CancellationToken cancellationToken = default);
     Task<Result> UpdateProjectAsync(ProjectDto projectDto, CancellationToken cancellationToken = default);
+    Task<Result> ListProjectsAsync(PaginationQuery pagedResult, CancellationToken cancellationToken = default);
 }
