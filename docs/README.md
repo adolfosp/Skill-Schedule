@@ -7,6 +7,7 @@ Start here to get the full context of the project.
 | [product/vision.md](product/vision.md) | What is the project, why it exists, and its guiding principles. |
 | [product/domain-model.md](product/domain-model.md) | Entities, relations, enums and business rules. |
 | [product/roadmap.md](product/roadmap.md) | What each version (V1, V2, V3 and beyond) delivers. |
+| [product/brand.md](product/brand.md) | Logo files and brand colors. |
 | [product/ui-reference.md](product/ui-reference.md) | How the images in `design/` map to screens and versions. |
 | [product/lab-scenarios.md](product/lab-scenarios.md) | Where each lab technology (Redis, RabbitMQ, Kafka, ClickHouse, MongoDB, ...) is used and why. |
 | [adr/](adr/README.md) | Architecture and product decisions, one short file each. |

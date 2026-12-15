@@ -91,6 +91,8 @@ See [lab-scenarios.md](lab-scenarios.md) for where each technology is used and w
 
 **Databases in depth (Epic E18).** Advanced indexes, replication and read replicas, partitioning, sharding, high availability with connection pooling, backup and zero-downtime migrations for PostgreSQL. Then replica sets and shards for MongoDB, shards and replicas for ClickHouse, Sentinel and Cluster for Redis, multiple brokers for Kafka and quorum queues for RabbitMQ. Each item is measured before and after with the load generator (E16.4).
 
+**Distributed systems (OpenProject epic #840).** The case that ties the lab together: consistency and clocks, 2PC and TCC versus Saga, orchestrated Saga and workflow engines (Temporal, Cadence, Zeebe, Conductor, Kestra), resilience (retry, circuit breaker, bulkhead), idempotency and delivery guarantees, Kafka delivery semantics, locks and leader election, distributed cache, consistent hashing, CDC and versioned event contracts, CQRS read models, service decomposition and service mesh, offline sync with CRDTs, multi-region and disaster recovery, chaos engineering and SLOs. It closes with a mini distributed key-value store and a failure journey of the whole system split into services.
+
 **Open backlog (Epic E15).** Examples: a service in Rust, stream processing (Kafka Streams or ksqlDB), event sourcing, GraphQL, gRPC, API gateway (APISIX), Terraform, GitHub integration, AI recommendations with the Claude API, semantic search with pgvector, gamification, certifications, a mobile app, full multi-tenancy.
 
 **Rules:**
