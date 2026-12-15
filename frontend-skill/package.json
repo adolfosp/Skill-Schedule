@@ -9,7 +9,8 @@
     "test": "ng test",
     "lint": "ng lint",
     "lint:fix": "ng lint --fix",
-    "lint:ci": "ng lint --max-warnings=0"
+    "lint:ci": "ng lint --max-warnings=0",
+    "prepare": "cd .. && husky"
   },
   "private": true,
   "packageManager": "npm@11.20.0",
@@ -31,6 +32,7 @@
     "@tailwindcss/postcss": "^4.1.12",
     "angular-eslint": "22.8.0",
     "eslint": "^10.14.0",
+    "husky": "^9.1.7",
     "jsdom": "^31.0.0",
     "postcss": "^8.5.3",
     "prettier": "^3.8.1",

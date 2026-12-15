@@ -1,0 +1,7 @@
+# Blocks pushes that update main directly (covers commits made with --no-verify).
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ] || [ "$remote_ref" = "refs/heads/master" ]; then
+    echo "ERROR: pushing directly to main is not allowed. Push a feature branch and open a pull request."
+    exit 1
+  fi
+done
