@@ -14,5 +14,5 @@ fi
 
 if echo "$staged" | grep -Eq "\.(cs|csproj|slnx|props)$"; then
   echo "husky: building .NET solution..."
-  dotnet build Skill-Schedule-API/Skill-Schedule-API.slnx --nologo -v q || exit 1
+  dotnet build Skill-Schedule-API/SkillScheduleAPI.slnx --nologo -v q || exit 1
 fi
